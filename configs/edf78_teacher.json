@@ -1,0 +1,50 @@
+{
+  "project_name": "HieraSleep",
+  "data_dir": "data/processed/edf78_missing",
+  "output_dir": "outputs/edf78",
+  "seed": 2024,
+  "selection_metric": "macro_f1",
+  "device": "cuda",
+  "val_subjects": 7,
+  "sequence_length": 25,
+  "batch_size": 16,
+  "num_workers": 0,
+  "epochs": 100,
+  "patience": 20,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "class_weights": "inverse_sqrt",
+  "model": {
+    "architecture": "resnet_perceiver_teacher",
+    "feature_dim": 128,
+    "dropout": 0.3,
+    "num_heads": 8,
+    "feedforward_dim": 512,
+    "perceiver_num_latents": 5,
+    "perceiver_depth": 2,
+    "fusion_depth": 2,
+    "eeg_eog_delayed_pool": true,
+    "apply_modality_mask": false,
+    "mask_stage": "after_encoder",
+    "compensation": false,
+    "auxiliary_classification": true,
+    "temporal_module": "local_global",
+    "local_kernel_size": 3
+  },
+  "cache_records": 153,
+  "dataset": "edf78",
+  "n_folds": 10,
+  "permutation_path": "data/splits/r_permute_78.npy",
+  "early_stopping": false,
+  "missing": null,
+  "lr_schedule": {
+    "name": "warmup_cosine",
+    "warmup_epochs": 5,
+    "total_epochs": 100,
+    "start_lr": 1e-05,
+    "min_lr": 1e-06
+  },
+  "teacher_loss": {
+    "auxiliary_weight": 0.2
+  }
+}

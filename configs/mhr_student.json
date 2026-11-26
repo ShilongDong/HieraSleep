@@ -1,0 +1,70 @@
+{
+  "project_name": "HieraSleep",
+  "data_dir": "data/processed/mhr_missing",
+  "output_dir": "outputs/mhr",
+  "seed": 2024,
+  "selection_metric": "macro_f1",
+  "device": "cuda",
+  "val_subjects": 4,
+  "sequence_length": 25,
+  "batch_size": 16,
+  "num_workers": 0,
+  "epochs": 100,
+  "patience": 20,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "class_weights": "inverse_sqrt",
+  "model": {
+    "architecture": "resnet_perceiver_student",
+    "feature_dim": 128,
+    "dropout": 0.3,
+    "num_heads": 8,
+    "feedforward_dim": 512,
+    "perceiver_num_latents": 5,
+    "perceiver_depth": 2,
+    "fusion_depth": 2,
+    "apply_modality_mask": true,
+    "mask_stage": "after_encoder",
+    "compensation": false,
+    "temporal_module": "local_global",
+    "local_kernel_size": 3
+  },
+  "cache_records": 2,
+  "dataset": "mhr",
+  "n_folds": 10,
+  "permutation_path": "data/splits/r_permute_mhr.npy",
+  "early_stopping": false,
+  "missing": {
+    "strategy": "cim_nested_v1",
+    "rate": 0.5,
+    "chunk_epochs": 25,
+    "seed": 2024
+  },
+  "distillation": {
+    "module_names": {"fusion": "FRD", "semantic": "CCD", "decision": "DPD"},
+    "prediction_variant": "dkd_v1",
+    "training_views": "paired_mask_permutation_v1",
+    "teacher_run": null,
+    "initialize_from_teacher": true,
+    "prediction_weight": 1.0,
+    "feature_weight": 0.1,
+    "temperature": 2.0,
+    "dkd_alpha": 1.0,
+    "cafd_variant": "mse_relation_kl_v2",
+    "relation_weight": 1.0,
+    "relation_temperature": 0.2,
+    "dkd_beta": 1.0,
+    "temporal_prototype_distillation": {
+      "variant": "valid_epoch_temporal_prototype_sinkhorn_v1",
+      "weight": 0.1,
+      "temperature": 0.2,
+      "prototypes_per_class": 2,
+      "cross_class_cost": 0.5,
+      "sinkhorn_epsilon": 0.2
+    }
+  },
+  "lr_milestones": [
+    60,
+    80
+  ]
+}
